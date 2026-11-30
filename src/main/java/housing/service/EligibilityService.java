@@ -1,4 +1,8 @@
-package housing;
+package housing.service;
+
+import housing.strategy.EligibilityRule;
+import housing.model.Applicant;
+import housing.model.HousingScheme;
 
 /**
  * Service that delegates eligibility checks to a swappable strategy.

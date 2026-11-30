@@ -1,4 +1,4 @@
-package housing;
+package housing.model;
 
 /**
  * Represents an affordable housing scheme with its eligibility limits.

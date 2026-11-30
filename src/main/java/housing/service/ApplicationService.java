@@ -1,4 +1,7 @@
-package housing;
+package housing.service;
+
+import housing.repository.ApplicationRepository;
+import housing.model.HousingApplication;
 
 import java.util.List;
 

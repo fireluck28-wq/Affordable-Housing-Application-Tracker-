@@ -1,8 +1,12 @@
 package housing;
 
+import housing.model.Applicant;
+import housing.model.HousingApplication;
+import housing.model.HousingScheme;
+import housing.service.PriorityService;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import java.time.LocalDate;
+
 import java.util.Arrays;
 import java.util.List;
 

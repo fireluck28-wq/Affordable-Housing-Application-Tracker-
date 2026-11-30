@@ -1,4 +1,6 @@
-package housing;
+package housing.repository;
+
+import housing.model.HousingApplication;
 
 import java.util.ArrayList;
 import java.util.HashMap;

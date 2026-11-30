@@ -1,4 +1,7 @@
-package housing;
+package housing.service;
+
+import housing.model.Applicant;
+import housing.model.HousingApplication;
 
 import java.util.ArrayList;
 import java.util.Comparator;

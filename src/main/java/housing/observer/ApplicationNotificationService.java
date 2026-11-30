@@ -1,4 +1,6 @@
-package housing;
+package housing.observer;
+
+import housing.model.HousingApplication;
 
 import java.util.ArrayList;
 import java.util.List;

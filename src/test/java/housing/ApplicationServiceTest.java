@@ -1,5 +1,10 @@
 package housing;
 
+import housing.model.Applicant;
+import housing.model.HousingApplication;
+import housing.model.HousingScheme;
+import housing.repository.ApplicationRepository;
+import housing.service.ApplicationService;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

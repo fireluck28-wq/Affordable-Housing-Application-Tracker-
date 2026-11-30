@@ -1,4 +1,4 @@
-package housing;
+package housing.model;
 
 /**
  * Base class for system users.

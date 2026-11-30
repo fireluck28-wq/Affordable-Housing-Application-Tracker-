@@ -1,4 +1,4 @@
-package housing;
+package housing.model;
 
 /**
  * An administrator who can review and update application statuses.

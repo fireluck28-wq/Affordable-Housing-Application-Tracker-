@@ -1,4 +1,6 @@
-package housing;
+package housing.observer;
+
+import housing.model.HousingApplication;
 
 /**
  * Observer that reacts to status changes of a housing application.

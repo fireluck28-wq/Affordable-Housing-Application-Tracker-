@@ -1,4 +1,6 @@
-package housing;
+package housing.model;
+
+import housing.observer.StatusObserver;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

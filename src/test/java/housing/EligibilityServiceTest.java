@@ -1,5 +1,10 @@
 package housing;
 
+import housing.model.Applicant;
+import housing.model.HousingScheme;
+import housing.service.EligibilityService;
+import housing.strategy.PPREligibilityRule;
+import housing.strategy.RMPREligibilityRule;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

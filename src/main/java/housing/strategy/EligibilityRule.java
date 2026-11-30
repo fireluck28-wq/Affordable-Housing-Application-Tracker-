@@ -1,4 +1,7 @@
-package housing;
+package housing.strategy;
+
+import housing.model.Applicant;
+import housing.model.HousingScheme;
 
 /**
  * Strategy interface for scheme specific eligibility rules.

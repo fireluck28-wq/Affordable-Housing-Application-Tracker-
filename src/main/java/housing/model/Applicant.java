@@ -1,4 +1,4 @@
-package housing;
+package housing.model;
 
 /**
  * Represents a person applying for an affordable housing scheme.

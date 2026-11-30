@@ -1,5 +1,8 @@
 package housing;
 
+import housing.model.Applicant;
+import housing.model.HousingScheme;
+import housing.strategy.PPREligibilityRule;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;

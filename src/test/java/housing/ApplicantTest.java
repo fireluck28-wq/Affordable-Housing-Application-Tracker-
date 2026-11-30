@@ -1,5 +1,6 @@
 package housing;
 
+import housing.model.Applicant;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

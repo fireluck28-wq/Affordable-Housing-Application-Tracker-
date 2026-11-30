@@ -1,4 +1,7 @@
-package housing;
+package housing.strategy;
+
+import housing.model.Applicant;
+import housing.model.HousingScheme;
 
 /**
  * Eligibility strategy for PPR schemes: income based, no property ownership.
