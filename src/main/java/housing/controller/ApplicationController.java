@@ -7,7 +7,7 @@ import housing.service.EligibilityService;
 import housing.model.HousingApplication;
 import housing.model.HousingScheme;
 import housing.strategy.PPREligibilityRule;
-import housing.strategy.RMREligibilityRule;
+import housing.strategy.RMPREligibilityRule;
 import housing.service.PriorityService;
 
 import java.util.List;
@@ -55,18 +55,18 @@ public class ApplicationController {
         HousingScheme scheme;
         EligibilityService eligibilityService;
 
-        if(selectedScheme.equals("RMR Klang")) {
+        if(selectedScheme.equals("RMPR Klang")) {
 
             scheme =
                     new HousingScheme(
-                            "RMR Klang",
+                            "RMPR Klang",
                             5000,
                             8
                     );
 
             eligibilityService =
                     new EligibilityService(
-                            new RMREligibilityRule()
+                            new RMPREligibilityRule()
                     );
 
         }
@@ -109,10 +109,8 @@ public class ApplicationController {
 
         if (eligible) {
             application.updateStatus("APPROVED");
-            application.updateEligibility("Eligible");
         } else {
             application.updateStatus("REJECTED");
-            application.updateEligibility("Not Eligible");
         }
 
         return application;
@@ -158,9 +156,12 @@ public class ApplicationController {
                     .append("\n")
                     .append("Score: ")
                     .append(
-                            priorityService.calculatePriority(
-                                            application
-                                    )
+                            Math.abs(
+                                    priorityService
+                                            .calculatePriority(
+                                                    application
+                                            )
+                            )
                     )
                     .append("\n\n");
 
