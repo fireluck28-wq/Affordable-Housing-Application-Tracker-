@@ -14,9 +14,11 @@ public class MainView extends JFrame {
     private JTextField householdField;
 
     private JCheckBox propertyCheckBox;
+    private JComboBox<String> schemeComboBox;
 
     private JButton evaluateButton;
     private JButton incomeButton;
+    private JButton rankingButton;
 
     private JTextArea resultArea;
 
@@ -49,7 +51,7 @@ public class MainView extends JFrame {
         JPanel formPanel =
                 new JPanel(
                         new GridLayout(
-                                4,2,10,10
+                                5,2,10,10
                         )
                 );
 
@@ -86,6 +88,20 @@ public class MainView extends JFrame {
 
         formPanel.add(propertyCheckBox);
 
+        formPanel.add(
+                new JLabel("Housing Scheme:")
+        );
+
+        schemeComboBox =
+                new JComboBox<>(
+                        new String[]{
+                                "PPR Klang",
+                                "RMR Klang"
+                        }
+                );
+
+        formPanel.add(schemeComboBox);
+
         panel.add(
                 formPanel,
                 BorderLayout.NORTH
@@ -113,12 +129,19 @@ public class MainView extends JFrame {
                 new JButton(
                         "Load Income Statistics"
                 );
+        rankingButton =
+                new JButton(
+                        "View Applicant Rankings"
+                );
 
         evaluateButton.addActionListener(
                 e -> evaluateApplication()
         );
         incomeButton.addActionListener(
                 e -> loadIncomeStatistics()
+        );
+        rankingButton.addActionListener(
+                e -> viewRankings()
         );
 
         JPanel buttonPanel =
@@ -129,6 +152,9 @@ public class MainView extends JFrame {
         );
         buttonPanel.add(
                 incomeButton
+        );
+        buttonPanel.add(
+                rankingButton
         );
 
         add(panel, BorderLayout.CENTER);
@@ -158,18 +184,35 @@ public class MainView extends JFrame {
             boolean ownsProperty =
                     propertyCheckBox.isSelected();
 
+            String selectedScheme =
+                    (String) schemeComboBox.getSelectedItem();
+
             HousingApplication application =
                     controller.evaluateApplication(
                             name,
                             income,
                             householdSize,
-                            ownsProperty
+                            ownsProperty,
+                            selectedScheme
                     );
 
             resultArea.setText(
-                    "Applicant: " + name + "\n\n"
-                            + "Scheme: PPR Kuala Lumpur\n\n"
-                            + "Application Status: "
+                    "Application ID: "
+                            + controller.getLatestApplicationId()
+
+                            + "\n\nApplicant: "
+                            + name
+
+                            + "\n\nScheme: "
+                            + selectedScheme
+
+                            + "\n\nEligibility: "
+                            + application.getEligibility()
+
+                            + "\n\nPriority Score: "
+                            + controller.getLatestPriorityScore()
+
+                            + "\n\nStatus: "
                             + application.getStatus()
             );
 
@@ -192,6 +235,13 @@ public class MainView extends JFrame {
                 api.getIncomeData();
 
         resultArea.setText(data);
+    }
+
+    private void viewRankings() {
+
+        resultArea.setText(
+                controller.getApplicantRankings()
+        );
     }
 
 }

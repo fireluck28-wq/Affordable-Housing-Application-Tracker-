@@ -4,7 +4,7 @@ import housing.model.Applicant;
 import housing.model.HousingScheme;
 import housing.service.EligibilityService;
 import housing.strategy.PPREligibilityRule;
-import housing.strategy.RMPREligibilityRule;
+import housing.strategy.RMREligibilityRule;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -34,7 +34,7 @@ class EligibilityServiceTest {
 
         assertFalse(service.checkEligibility(ali, scheme));
 
-        service.setRule(new RMPREligibilityRule());
+        service.setRule(new RMREligibilityRule());
         assertTrue(service.checkEligibility(ali, scheme));
     }
 
