@@ -16,6 +16,7 @@ public class HousingApplication {
     private String status;
     private LocalDate submissionDate;
     private List<StatusObserver> observers = new ArrayList<>();
+    private String eligibility;
 
     /**
      * Creates an application and records today as its submission date.
@@ -60,6 +61,13 @@ public class HousingApplication {
         notifyObservers(newStatus);
     }
 
+    public void updateEligibility(String eligible) {
+        if (eligible == null || eligible.isBlank()) {
+            throw new IllegalArgumentException("Eligible must not be blank");
+        }
+        this.eligibility = eligible;
+    }
+
     private void notifyObservers(String newStatus) {
         for (StatusObserver observer : observers) {
             observer.onStatusChanged(this, newStatus);
@@ -78,7 +86,10 @@ public class HousingApplication {
         return status;
     }
 
+    public String getEligibility() { return eligibility; }
+
     public LocalDate getSubmissionDate() {
         return submissionDate;
     }
+
 }

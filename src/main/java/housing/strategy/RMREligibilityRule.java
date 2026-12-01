@@ -4,9 +4,9 @@ import housing.model.Applicant;
 import housing.model.HousingScheme;
 
 /**
- * Eligibility strategy for RPR schemes: household size based.
+ * Eligibility strategy for RMR schemes: household size based.
  */
-public class RMPREligibilityRule implements EligibilityRule {
+public class RMREligibilityRule implements EligibilityRule {
 
     @Override
     public boolean isEligible(Applicant applicant, HousingScheme scheme) {
