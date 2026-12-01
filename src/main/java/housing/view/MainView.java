@@ -96,7 +96,7 @@ public class MainView extends JFrame {
                 new JComboBox<>(
                         new String[]{
                                 "PPR Klang",
-                                "RMPR Klang"
+                                "RMR Klang"
                         }
                 );
 
@@ -206,8 +206,11 @@ public class MainView extends JFrame {
                             + "\n\nScheme: "
                             + selectedScheme
 
+                            + "\n\nEligibility: "
+                            + application.getEligibility()
+
                             + "\n\nPriority Score: "
-                            + Math.abs(controller.getLatestPriorityScore())
+                            + controller.getLatestPriorityScore()
 
                             + "\n\nStatus: "
                             + application.getStatus()
