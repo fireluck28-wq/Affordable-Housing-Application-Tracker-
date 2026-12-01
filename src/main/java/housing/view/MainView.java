@@ -207,7 +207,7 @@ public class MainView extends JFrame {
                             + selectedScheme
 
                             + "\n\nPriority Score: "
-                            + controller.getLatestPriorityScore()
+                            + Math.abs(controller.getLatestPriorityScore())
 
                             + "\n\nStatus: "
                             + application.getStatus()
