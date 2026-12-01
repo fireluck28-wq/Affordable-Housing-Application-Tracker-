@@ -2,15 +2,15 @@ package housing;
 
 import housing.model.Applicant;
 import housing.model.HousingScheme;
-import housing.strategy.RMPREligibilityRule;
+import housing.strategy.RMREligibilityRule;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import static org.junit.jupiter.api.Assertions.*;
 
-class RMPREligibilityRuleTest {
+class RMREligibilityRuleTest {
 
-    private final RMPREligibilityRule rule = new RMPREligibilityRule();
+    private final RMREligibilityRule rule = new RMREligibilityRule();
     private final HousingScheme rpr = new HousingScheme("RPR", 5000, 6);
 
     @ParameterizedTest
