@@ -216,6 +216,11 @@ public class MainView extends JFrame {
                             + application.getStatus()
             );
 
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Your application status has been updated."
+            );
+
         } catch (Exception ex) {
 
             JOptionPane.showMessageDialog(
