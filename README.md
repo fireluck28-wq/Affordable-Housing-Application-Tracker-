@@ -86,21 +86,13 @@ mvn exec:java -Dexec.mainClass="housing.Main"
 
 ---
 
-## Building the Executable JAR
+## Running the Executable JAR
 
-Package the application into an executable JAR:
-
-```bash
-mvn clean package
-```
-
-The JAR is created in the `target/` directory. Run it directly:
+In the terminal enter these to run the executable JAR:
 
 ```bash
-java -jar target/<artifact-id>.jar
+java -jar AffordableHousingapptracker.jar
 ```
-
-*(If `mvn package` does not produce a runnable JAR, ensure the `exec` / `shade` plugin is configured in `pom.xml`, or use the `mvn exec:java` command above to launch the app.)*
 
 ---
 
